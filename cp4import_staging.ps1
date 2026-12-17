@@ -98,10 +98,19 @@ if($systemStatus -eq "importing"){
     Write-LogMessage -LogType INFO -Message "Importing" -ToUser
     
     try{
-        #install Chef
-        Write-LogMessage -LogType INFO -ToUser -Message "Chef install started"
-        . { Invoke-WebRequest -useb https://omnitruck.chef.io/install.ps1 } | Invoke-Expression; install -version 18.3.0
-        Write-LogMessage -LogType INFO -ToUser -Message "Chef install success"
+        # Install Chef, if not already installed
+        # Since Omnitruck is now depricated, we will no longer install the chef client software
+        # This means that the chef client software must be pre-installed in the image, otherwise the bootstrap will fail
+        # Will be replaced with Cinc in the future
+
+        #$installed = ((Get-WMIObject -Query "SELECT * FROM Win32_Product Where Name Like 'Chef Infra Client%'")|Measure-Object).Count -gt 0
+        #if ( $installed ){
+        #  Write-LogMessage -LogType INFO -ToUser -Message "Chef already installed"
+        #}else{
+        #  Write-LogMessage -LogType INFO -ToUser -Message "Chef install started"
+        #  . { Invoke-WebRequest -useb https://omnitruck.chef.io/install.ps1 } | Invoke-Expression; install -version 18.3.0
+        #  Write-LogMessage -LogType INFO -ToUser -Message "Chef install success"
+        #}
     }catch{
         Write-LogMessage -LogType CRITICAL -ToUser -Message "Chef install failed"
         Write-LogMessage -LogType CRITICAL -Message "Exit"
